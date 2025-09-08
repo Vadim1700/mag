@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Магазин</title></head>
+<body>
+<h1>🛍️ Товары</h1>
+<ul>
+  {% for p in products %}
+    <li>{{ p.name }} — {{ p.price }}₽</li>
+  {% endfor %}
+</ul>
+</body>
+</html>

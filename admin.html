@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Админка</title></head>
+<body>
+<h1>🔧 Админ-панель</h1>
+
+<h2>Добавить товар</h2>
+<form method="post" action="/admin/add">
+  <input name="name" placeholder="Название">
+  <input name="price" placeholder="Цена" type="number" step="0.01">
+  <button type="submit">Добавить</button>
+</form>
+
+<h2>Список товаров</h2>
+<ul>
+  {% for p in products %}
+    <li>{{ p.name }} — {{ p.price }}₽
+      <form method="post" action="/admin/delete" style="display:inline;">
+        <input type="hidden" name="product_id" value="{{ p.id }}">
+        <button type="submit">Удалить</button>
+      </form>
+    </li>
+  {% endfor %}
+</ul>
+</body>
+</html>
